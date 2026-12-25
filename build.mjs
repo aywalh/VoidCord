@@ -31,7 +31,7 @@ const INSTALLER = join(RELEASE, "VoidCord-Installer.exe");
 const PHOENIX_OUT = join(RELEASE, "phoenix");
 const IGNORED = new Set(["Vencord", "release", "node_modules", "dist"]);
 // GitHub-Repo, aus dessen Releases der Vencord-Updater der Freunde lädt (muss öffentlich sein)
-const REPO = "HW1312/VoidCord";
+const REPO = "aywalh/VoidCord";
 
 const args = new Set(process.argv.slice(2));
 if (args.has("--release")) args.add("--package");
@@ -308,7 +308,7 @@ if (args.has("--package")) {
     build();
 
     // Plugins für Discord Phoenix (Sunbird): phoenix/dist/*.js + external.json, das Sunbird als Repository
-    // "HW1312/VoidCord" liest (= releases/latest/download/external.json) und daraus Updates holt
+    // "aywalh/VoidCord" liest (= releases/latest/download/external.json) und daraus Updates holt
     run("node phoenix/build.mjs", ROOT);
     mkdirSync(PHOENIX_OUT, { recursive: true });
     for (const f of readdirSync(join(ROOT, "phoenix", "dist"))) {
